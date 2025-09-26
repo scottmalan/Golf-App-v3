@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Match Entry</title>
+  <style>
+    body { font-family: Arial; margin: 1em; background: #f4f4f4; }
+    h1 { font-size: 1.5em; }
+    form { background: white; padding: 1em; border-radius: 8px; max-width: 500px; margin: auto; }
+    label { display: block; margin-top: 1em; }
+    input, select, button { width: 100%; padding: 0.5em; margin-top: 0.5em; border-radius: 4px; border: 1px solid #ccc; }
+    button { background-color: #4CAF50; color: white; font-weight: bold; }
+    a { display: block; text-align: center; margin-top: 1em; color: #333; }
+  </style>
+</head>
+<body>
+  <h1>2-Man Match Entry</h1>
+  <form method="POST">
+    <label>Player 1:</label>
+    <select name="player1">{% for p in players %}<option value="{{p}}">{{p}}</option>{% endfor %}</select>
+
+    <label>Gross 1:</label>
+    <input name="gross1" type="number" required>
+
+    <label>Handicap 1:</label>
+    <input name="hcap1" step="0.1" type="number" required>
+
+    <label>Player 2:</label>
+    <select name="player2">{% for p in players %}<option value="{{p}}">{{p}}</option>{% endfor %}</select>
+
+    <label>Gross 2:</label>
+    <input name="gross2" type="number" required>
+
+    <label>Handicap 2:</label>
+    <input name="hcap2" step="0.1" type="number" required>
+
+    <label>Match Play Result:</label>
+    <select name="match_result">
+      <option value="Win">Win</option>
+      <option value="Loss">Loss</option>
+      <option value="Half">Half</option>
+    </select>
+
+    <button type="submit">Submit</button>
+  </form>
+  <a href="{{ url_for('leaderboard') }}">View Leaderboard</a>
+</body>
+</html>
